@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Heather Doerksen · website concept</title>
+<meta name="description" content="Website concept for Heather Doerksen, actor. Not her official site.">
+<script>
+  (() => { if (!matchMedia('(pointer: coarse)').matches) return;
+    const r = document.documentElement; let w = 0;
+    const pin = () => { if (innerWidth === w) return; w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); };
+    pin(); addEventListener('resize', pin); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/photos/dark-hero.webp" imagesrcset="assets/photos/dark-hero-800.webp 800w, assets/photos/dark-hero.webp 1110w" imagesizes="(max-width: 700px) 100vw, 62vw" fetchpriority="high">
+<style>
+  :root {
+    --night: #080607; --blood: #1a0709; --velvet: #4a0d14; --bone: #efe6dc; --bone-soft: rgba(239, 230, 220, .66);
+    --red: #e0313d; --red-ink: #a3121c; --cream: #f3ebe3; --sand: #e7d9cc; --paper: #fbf7f2;
+    --ink: #1d1718; --ink-soft: #5e5354; --line: rgba(29, 23, 24, .2);
+    --display: "Instrument Serif", "Times New Roman", serif; --text: "Space Grotesk", system-ui, sans-serif;
+    --mx: 0; --my: 0; --hy: 0;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--night); scroll-behavior: smooth; }
+  html.at-end { background: var(--night); }
+  body { margin: 0; color: var(--ink); background: var(--cream); font: 400 16px/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  h1, h2, h3 { margin: 0; font-weight: 400; }
+  main > * + *, .foot { margin-top: -1px; }
+  .sec { position: relative; padding: clamp(72px, 9vw, 128px) clamp(20px, 5vw, 64px); }
+  .head { text-align: center; margin: 0 auto clamp(36px, 5vw, 60px); }
+  .head h2 { font: 400 clamp(44px, 6vw, 76px)/1 var(--display); letter-spacing: -.01em; }
+  .head h2 i { font-style: italic; }
+  .swash { display: block; width: 120px; height: 16px; margin: 14px auto 0; opacity: .55; }
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 26px; border-radius: 999px; background: var(--red); color: #fff;
+         font: 600 15px/1 var(--text); text-decoration: none; box-shadow: 0 14px 34px rgba(224, 49, 61, .3); transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(224, 49, 61, .45); }
+  .btn svg { width: 10px; height: 12px; }
+  .quiet { font: 500 15px var(--text); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .quiet:hover { color: var(--red); }
+  .fog { position: absolute; left: 0; width: 2700px; height: 420px; pointer-events: none;
+         background: url(assets/fog.webp) 0 0 / 1350px 420px repeat-x; animation: drift 80s linear infinite; }
+  .fog-wrap { position: absolute; left: 0; right: 0; bottom: 0; height: 420px; pointer-events: none; overflow: hidden; }
+  @keyframes drift { to { transform: translateX(-1350px); } }
+  .motes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .motes i { position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%; background: #ff8a76; box-shadow: 0 0 10px 2px rgba(255, 60, 50, .55);
+             opacity: 0; animation: rise 14s linear infinite; }
+  @keyframes rise { 0% { transform: translate3d(0, 0, 0); opacity: 0 } 12% { opacity: .6 } 85% { opacity: .35 } 100% { transform: translate3d(40px, -620px, 0); opacity: 0 } }
+
+  /* ================= Hero: lightning finds her in the fog ================= */
+  .hero { position: relative; height: var(--screen, 100svh); min-height: 560px; overflow: hidden; background: var(--night); color: var(--bone); isolation: isolate; }
+  .h-back { position: absolute; inset: -8%; z-index: -3; opacity: .16; transform: translate3d(calc(var(--mx) * -6px), calc(var(--hy) * .55px), 0); }
+  .h-back img { width: 100%; height: 100%; object-fit: cover; }
+  .h-back::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 72% 35%, transparent, var(--night) 72%); }
+  .h-glow { position: absolute; z-index: -1; left: -10%; bottom: -30%; width: 80%; height: 90%; pointer-events: none;
+            background: radial-gradient(closest-side, rgba(200, 24, 40, .42), rgba(120, 10, 22, .18) 55%, transparent); animation: breathe 7s 2.4s ease-in-out infinite alternate; }
+  @keyframes breathe { to { opacity: .55; transform: scale(1.08); } }
+  .h-photo { position: absolute; top: 0; bottom: 0; right: 2%; aspect-ratio: 1110 / 1234; z-index: -2;
+             transform: translate3d(calc(var(--mx) * -14px), calc(var(--hy) * .3px), 0); }
+  .h-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .h-dark { position: absolute; inset: 0; background: var(--night); opacity: .1; animation: strike 2.4s ease-out both; }
+  .flash { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+           background: radial-gradient(70% 80% at 68% 30%, rgba(255, 236, 232, .85), rgba(220, 60, 70, .3) 60%, transparent); animation: flash 2.4s linear both; }
+  @keyframes strike { 0%, 16% { opacity: 1 } 19% { opacity: .05 } 27% { opacity: .9 } 37% { opacity: 0 } 50% { opacity: .5 } 100% { opacity: 0 } }
+  @keyframes flash { 0%, 16% { opacity: 0 } 18% { opacity: .9 } 24% { opacity: 0 } 36% { opacity: .55 } 44% { opacity: 0 } 100% { opacity: 0 } }
+  .hero .fog-wrap.back { z-index: -1; opacity: .28; bottom: 14%; transform: translate3d(calc(var(--mx) * -8px), calc(var(--hy) * .2px), 0); }
+  .hero .fog-wrap.front { z-index: 2; opacity: .36; bottom: -90px; transform: translate3d(calc(var(--mx) * 20px), calc(var(--hy) * -.25px), 0); }
+  .fog-wrap.front .fog { animation-duration: 55s; animation-direction: reverse; }
+  .h-text { position: absolute; z-index: 1; left: clamp(20px, 6vw, 96px); top: 50%; max-width: 46%;
+            transform: translate3d(calc(var(--mx) * 8px), calc(-50% + var(--hy) * -.18px), 0); }
+  .hero h1 { font: 400 clamp(64px, 8.4vw, 136px)/.92 var(--display); letter-spacing: -.015em; text-shadow: 0 4px 40px rgba(0, 0, 0, .6);
+             animation: rise-in .9s .15s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero h1 span { display: block; }
+  .hero h1 i { display: block; font-style: italic; padding-left: .5em; }
+  .sub { margin: clamp(18px, 2.2vw, 26px) 0 0 .25em; font: 400 clamp(20px, 2vw, 27px)/1.2 var(--display); color: var(--bone-soft);
+         animation: rise-in .9s .3s cubic-bezier(.2, .7, .2, 1) both; }
+  .sub::before { content: ""; display: inline-block; vertical-align: middle; width: 34px; height: 1px; margin: 0 14px 4px 0; background: var(--red); }
+  .sub b { font-weight: 400; color: var(--bone); }
+  .sub i { font-style: italic; }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(18px) } }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: clamp(26px, 3.4vw, 42px); animation: rise-in .9s .45s both; }
+  .acts .quiet { color: var(--bone); }
+  .hero::after { content: ""; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(224, 49, 61, .55) 20%, rgba(224, 49, 61, .55) 80%, transparent); }
+
+  /* ================= Award: hangs over the hero's edge ================= */
+  .award { display: flow-root; background: var(--night); color: var(--bone); padding: 0 20px 10px; position: relative; z-index: 4; }
+  .plaque { position: relative; max-width: 640px; margin: -58px auto 0; display: flex; align-items: center; justify-content: center; gap: 22px; padding: 22px 34px;
+            background: linear-gradient(180deg, #230b0e, #120708); border: 1px solid rgba(239, 230, 220, .26); border-radius: 4px; text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, .6), inset 0 0 0 5px #120708, inset 0 0 0 6px rgba(224, 49, 61, .3);
+            opacity: 0; transform: translateY(16px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+  html.scrolled .plaque { opacity: 1; transform: none; }
+  .plaque svg { width: 38px; height: 62px; flex: none; color: rgba(239, 230, 220, .6); }
+  .plaque svg.r { transform: scaleX(-1); }
+  .plaque small { display: block; font: 600 11.5px/1.4 var(--text); letter-spacing: .2em; text-transform: uppercase; color: var(--bone-soft); }
+  .plaque p { margin: 0; font: 400 clamp(24px, 3vw, 32px)/1.15 var(--display); }
+  .plaque p i { font-style: italic; }
+
+  /* ================= Known for: posters behind, the character in front ================= */
+  /* red haze (Gemini-generated photo of theatre haze) drifts behind Known for and the reel at its own pace */
+  .atmos { position: relative; isolation: isolate; overflow: hidden; background: var(--night); }
+  .atmos > .sec { background: transparent; }
+  .atmos::before, .atmos::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; height: 220px; pointer-events: none; }
+  .atmos::before { top: 0; background: linear-gradient(var(--night), rgba(8, 6, 7, 0)); }
+  .atmos::after { bottom: 0; background: linear-gradient(rgba(8, 6, 7, 0), var(--night)); }
+  .atmos .haze { opacity: .85; }
+  .haze { position: absolute; z-index: -2; left: -4%; right: -4%; top: -12%; bottom: -12%; pointer-events: none; transform: translate3d(0, var(--py, 0px), 0); }
+  .haze img { width: 100%; height: 100%; object-fit: cover; }
+  .atmos .haze.a { bottom: auto; height: 64%; }
+  .atmos .haze.b { top: 40%; bottom: auto; height: 68%; }
+  .haze.b img { transform: scale(-1, 1); }
+  .known { background: var(--night); color: var(--bone); padding-top: clamp(70px, 8vw, 110px); padding-bottom: clamp(70px, 8vw, 110px); }
+  .known .fog-wrap { bottom: auto; top: 30%; opacity: .14; z-index: -1; }
+  .known .head, .known .kf-grid { position: relative; z-index: 2; }
+  .kf-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1040px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4.4vw, 64px); }
+  .kf-stage { position: relative; aspect-ratio: 4 / 5; margin-bottom: 30px; }
+  .kf-poster { position: absolute; inset: 0; overflow: hidden; transform: translate3d(0, var(--py, 0px), 0) rotate(-2.2deg); box-shadow: 0 30px 60px rgba(0, 0, 0, .6); }
+  .kf-poster img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .kf figcaption b { display: block; font: italic 400 34px/1.05 var(--display); }
+  .kf figcaption span { display: block; color: var(--bone-soft); font-size: 14.5px; margin-top: 6px; }
+  .kf figcaption em { display: inline-block; margin-top: 10px; font: 600 11px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; font-style: normal;
+                      padding: 7px 10px; border: 1px solid rgba(224, 49, 61, .7); border-radius: 999px; }
+
+  /* ================= Reel (still in the dark) ================= */
+  .reel { background: var(--night); color: var(--bone); padding-top: clamp(30px, 4vw, 56px); padding-bottom: clamp(56px, 6vw, 84px); }
+  .reel .head { margin-bottom: clamp(44px, 6vw, 76px); }
+  .reel-wrap { max-width: 1000px; margin: 0 auto; }
+  .reel-frame { position: relative; }
+  /* ambient light: a tiny canvas of the current frame, blown up behind the screen, so the picture spills its own colour into the haze */
+  .amb { position: absolute; z-index: 0; left: -14%; top: -30%; width: 128%; height: 160%; pointer-events: none; opacity: .8; transition: opacity 1.2s; }
+  .reel-frame.on .amb { opacity: 1; }
+  .player { position: relative; z-index: 1; aspect-ratio: 16 / 9; background: #000; overflow: hidden; border-radius: 3px;
+           box-shadow: 0 0 0 1px rgba(239, 230, 220, .1), 0 40px 90px rgba(0, 0, 0, .55); }
+  .player video { width: 100%; height: 100%; display: block; object-fit: contain; background: #000; }
+  .reel-go { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 999px; border: 0; cursor: pointer;
+             background: var(--red); color: #fff; font: 600 15px var(--text); box-shadow: 0 14px 34px rgba(0, 0, 0, .45); transition: opacity .3s; }
+  .reel-go svg { width: 11px; height: 13px; }
+  .reel-go::after { content: "Play the sizzle reel · 1:12"; }
+  .playing .reel-go { opacity: 0; pointer-events: none; }
+  .rc { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: linear-gradient(transparent, rgba(0, 0, 0, .72));
+        color: #fff; font-size: 13px; opacity: 0; transition: opacity .3s; }
+  .player:hover .rc, .playing .rc, .rc:focus-within { opacity: 1; }
+  .rc button { background: none; border: 0; color: #fff; cursor: pointer; font: inherit; padding: 6px; }
+  .rc-play svg { width: 12px; height: 14px; display: block; }
+  .rc-bar { flex: 1; height: 5px; background: rgba(255, 255, 255, .3); border-radius: 3px; cursor: pointer; }
+  .rc-bar i { display: block; height: 100%; width: 0; background: var(--red); border-radius: 3px; }
+  .rc-time { opacity: .8; font-variant-numeric: tabular-nums; }
+  .reel-cap { position: relative; z-index: 1; margin: 40px 0 0; text-align: center; }
+  .reel-cap b { font: italic 400 30px var(--display); margin-right: 14px; }
+  .reel-cap span { color: var(--bone-soft); font-size: 14.5px; }
+
+  /* ================= Gear shift: night into day, two kinds of role ================= */
+  .shift { position: relative; height: 290px; overflow: hidden;
+           background: linear-gradient(180deg, var(--night) 0%, var(--night) 30%, #24090c 42%, #6b2a2b 52%, #c79d90 61%, #ecdcd1 70%, var(--cream) 78%); }
+  .shift .fog-wrap { top: -40px; bottom: auto; opacity: .16; }
+  .strip { position: absolute; left: 0; margin: 0; white-space: nowrap; font: italic 400 clamp(34px, 4.6vw, 60px)/1 var(--display); transform: translate3d(var(--sx, 0px), 0, 0); }
+  .strip span { margin-right: .9em; }
+  .strip small { font: 500 13px var(--text); letter-spacing: .14em; text-transform: uppercase; font-style: normal; margin-left: .7em; vertical-align: middle; opacity: .7; }
+  .strip.dark { top: 6%; color: var(--bone); }
+  .strip.light { top: 79%; color: var(--ink); }
+
+  /* ================= In the booth (light) ================= */
+  .booth { background: var(--cream); padding-top: clamp(50px, 6vw, 80px); }
+  .booth-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
+  .booth-art { position: relative; aspect-ratio: 1; }
+  .rings { position: absolute; inset: -12%; color: var(--red-ink); opacity: .3; transform: translate3d(0, var(--py, 0px), 0); }
+  .booth-photo { position: absolute; inset: 6%; transform: translate3d(0, var(--py, 0px), 0); }
+  .booth-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; border-radius: 50%; box-shadow: 0 30px 60px rgba(60, 20, 20, .25); }
+  .booth-tag { position: absolute; right: -2%; bottom: 6%; background: var(--paper); padding: 14px 18px; border-radius: 6px; box-shadow: 0 18px 40px rgba(60, 20, 20, .2);
+               transform: translate3d(0, var(--py, 0px), 0) rotate(-3deg); }
+  .booth-tag b { display: block; font: italic 400 26px/1 var(--display); }
+  .booth-tag span { font-size: 13px; color: var(--ink-soft); }
+  .booth .head { text-align: left; margin: 0 0 22px; }
+  .vo { background: var(--paper); border-radius: 10px; padding: 18px 20px 20px; box-shadow: 0 20px 50px rgba(60, 20, 20, .12); margin-bottom: 26px; }
+  .vo-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .vo-tabs button { font: 600 13.5px/1 var(--text); padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+  .vo-tabs button span { font-weight: 400; color: var(--ink-soft); margin-left: 6px; font-variant-numeric: tabular-nums; }
+  .vo-tabs button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .vo-tabs button.on span { color: rgba(251, 247, 242, .7); }
+  .vo-deck { display: flex; align-items: center; gap: 14px; }
+  .vo-play { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--red-ink); color: #fff; cursor: pointer; display: grid; place-items: center;
+             box-shadow: 0 10px 24px rgba(163, 18, 28, .3); transition: transform .2s; }
+  .vo-play:hover { transform: scale(1.06); }
+  .vo-play svg { width: 13px; height: 15px; }
+  .vo-wave { flex: 1; min-width: 0; height: 54px; display: flex; align-items: center; gap: 2px; cursor: pointer; }
+  .vo-wave i { flex: 1; min-width: 0; height: calc(var(--h) * 100%); background: rgba(29, 23, 24, .22); border-radius: 2px; transition: background .2s; }
+  .vo-wave i.p { background: var(--red-ink); }
+  .vo-time { flex: none; font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; min-width: 78px; text-align: right; }
+  .vo-src { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+  .cues { list-style: none; margin: 0 0 26px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .cues li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .cues b { display: block; font: italic 400 24px/1.1 var(--display); }
+  .cues span { font-size: 14px; color: var(--ink-soft); }
+  .booth .quiet { color: var(--red-ink); font-weight: 600; }
+  .booth .quiet:hover { color: var(--ink); }
+
+  /* ================= Photos: three columns settle into line ================= */
+  .photos { background: var(--cream); overflow: hidden; padding-bottom: clamp(110px, 12vw, 160px); }
+  .photos .head { position: relative; z-index: 3; }
+  .ph-wrap { position: relative; max-width: 1120px; margin: 0 auto; }
+  .ph-light { position: absolute; z-index: 0; left: -18%; right: -18%; top: -14%; bottom: -14%; pointer-events: none; transform: translate3d(0, var(--py, 0px), 0);
+              background: radial-gradient(34% 26% at 22% 30%, rgba(224, 49, 61, .10), transparent 70%), radial-gradient(40% 30% at 80% 62%, rgba(214, 150, 110, .22), transparent 70%),
+                          radial-gradient(30% 22% at 46% 92%, rgba(163, 18, 28, .08), transparent 70%), radial-gradient(46% 34% at 60% 18%, rgba(255, 252, 248, .7), transparent 70%); }
+  .ph-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 24px); }
+  .ph-col { display: grid; gap: clamp(14px, 2vw, 24px); transform: translate3d(0, var(--dy, 0px), 0); }
+  .ph-col figure { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--sand); box-shadow: 0 2px 4px rgba(60, 20, 20, .08), 0 24px 50px -10px rgba(60, 20, 20, .28); }
+  .ph-col img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .ph-col figure:hover img { transform: scale(1.04); }
+
+  /* ================= Awards night: a real stage (Gemini photo), her red-carpet prints; it all arrives once, no scroll-scrubbing ================= */
+  .gala { position: relative; min-height: clamp(640px, calc(var(--screen, 100vh) * .94), 960px); overflow: hidden; background: var(--night); color: var(--bone); isolation: isolate;
+          display: flex; justify-content: center; }
+  .g-bg { position: absolute; z-index: -2; left: 0; right: 0; top: -10%; bottom: -10%; transform: translate3d(0, var(--py, 0px), 0); }
+  .g-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .gala::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 38%; pointer-events: none; background: linear-gradient(rgba(8, 6, 7, 0), rgba(8, 6, 7, .75) 55%, var(--night)); }
+  .g-award { position: relative; z-index: 3; align-self: flex-start; margin-top: clamp(150px, calc(var(--screen, 100vh) * .21), 230px); width: min(560px, 86vw); text-align: center;
+             opacity: 0; transform: translateY(18px); transition: opacity 1.4s ease .15s, transform 1.4s cubic-bezier(.2, .7, .2, 1) .15s; }
+  .gala.in .g-award { opacity: 1; transform: none; }
+  .g-award .lr { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.4vw, 28px); }
+  .g-award svg { width: clamp(34px, 4vw, 54px); height: clamp(56px, 6.6vw, 88px); flex: none; color: rgba(239, 230, 220, .8); }
+  .g-award svg.r { transform: scaleX(-1); }
+  .g-award small { display: block; font: 600 12px/1.4 var(--text); letter-spacing: .22em; text-transform: uppercase; color: var(--bone-soft); }
+  .g-award b { display: block; font: italic 400 clamp(56px, 8vw, 112px)/.95 var(--display); margin: 6px 0 4px; text-shadow: 0 6px 40px rgba(0, 0, 0, .6); }
+  .g-award p { margin: 0; font: 400 clamp(22px, 2.6vw, 30px)/1.2 var(--display); text-shadow: 0 4px 24px rgba(0, 0, 0, .7); }
+  .g-award p i { font-style: italic; }
+  .g-press { position: absolute; z-index: 2; margin: 0; width: clamp(150px, 16vw, 250px); bottom: 10%; transform: translate3d(0, var(--py, 0px), 0); }
+  .g-press.l { left: 8%; } .g-press.r { right: 8%; bottom: 16%; }
+  .g-print { opacity: 0; transform: translateY(60px) rotate(-4deg); transition: opacity 1s ease .45s, transform 1.3s cubic-bezier(.2, .7, .2, 1) .45s; }
+  .g-press.r .g-print { transform: translateY(80px) rotate(3deg); transition-delay: .65s; }
+  .gala.in .g-press.l .g-print { opacity: 1; transform: rotate(-4deg); }
+  .gala.in .g-press.r .g-print { opacity: 1; transform: rotate(3deg); }
+  .g-press img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border: 6px solid var(--bone); box-shadow: 0 30px 60px rgba(0, 0, 0, .7); }
+  .g-press figcaption { font-size: 12px; color: var(--bone-soft); margin-top: 10px; letter-spacing: .04em; }
+  .g-press.r figcaption { text-align: right; }
+  .g-flashes { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .g-flashes i { position: absolute; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%; opacity: 0;
+                 background: radial-gradient(closest-side, #fff, rgba(255, 246, 240, .7) 18%, rgba(255, 240, 230, .12) 50%, transparent); }
+  .gala.in .g-flashes i { animation: pop .5s .9s ease-out both; }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.2) } 12% { opacity: 1; transform: scale(1) } 100% { opacity: 0; transform: scale(1.5) } }
+
+  /* ================= Credits (dark) ================= */
+  .credits { background: var(--night); color: var(--bone); padding-top: clamp(40px, 5vw, 70px); }
+  .credits::before { content: ""; position: absolute; left: 50%; top: 0; width: min(1300px, 100%); height: 640px; transform: translateX(-50%); pointer-events: none;
+                     background: radial-gradient(50% 42% at 50% 52%, rgba(165, 21, 34, .2), transparent); }
+  .sheet { position: relative; max-width: 1180px; margin: 0 auto; }
+  .bill { columns: 3 280px; column-gap: clamp(26px, 4vw, 56px); }
+  .cg { margin: 0 0 32px; }
+  .cg h3 { font: 400 32px/1 var(--display); padding-bottom: 10px; border-bottom: 2px solid var(--red); margin-bottom: 6px; break-after: avoid; }
+  .cg h3 small { font: 600 13px var(--text); color: var(--bone-soft); margin-left: 4px; }
+  .cg ol { list-style: none; margin: 0; padding: 0; }
+  .cg li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 7px 0; break-inside: avoid; border-bottom: 1px dotted rgba(239, 230, 220, .16); }
+  .cg li b { font-weight: 600; font-size: 15px; line-height: 1.35; }
+  .cg li span { grid-column: 1; color: var(--bone-soft); font-size: 14px; line-height: 1.35; }
+  .cg li time { grid-column: 2; grid-row: 1; color: var(--bone-soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .cg li span:empty { display: none; }
+
+  /* ================= Bookings: one screen, her on the right, the same red haze ================= */
+  .foot { isolation: isolate; min-height: var(--screen, 100vh); display: flex; flex-direction: column; background: var(--night); color: var(--bone); overflow: hidden;
+          padding-top: clamp(60px, calc(var(--screen, 100vh) * .08), 100px); padding-bottom: calc(26px + env(safe-area-inset-bottom)); }
+  .foot .haze { z-index: -3; top: -12%; bottom: -12%; }
+  .bk-photo { position: absolute; z-index: -2; margin: 0; top: 5%; bottom: 0; right: 3%; aspect-ratio: 1440 / 1799; transform: translate3d(0, var(--py, 0px), 0); }
+  .bk-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .foot::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+                 background: linear-gradient(90deg, rgba(8, 6, 7, .9), rgba(8, 6, 7, .6) 34%, rgba(8, 6, 7, 0) 56%), linear-gradient(0deg, var(--night), rgba(8, 6, 7, 0) 24%),
+                             linear-gradient(180deg, var(--night), rgba(8, 6, 7, 0) 20%); }
+  .bk { position: relative; z-index: 1; flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; display: flex; align-items: center; }
+  .bk-text { max-width: 560px; }
+  .bk .head { text-align: left; margin: 0 0 28px; }
+  .bk .swash { margin-left: 0; color: var(--red); opacity: .8; }
+  .reps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .rep { display: block; padding: 18px 20px; text-decoration: none; border: 1px solid rgba(239, 230, 220, .22); border-radius: 6px; background: rgba(8, 6, 7, .5); transition: border-color .2s, background .2s; }
+  .rep:hover { border-color: var(--red); background: rgba(224, 49, 61, .1); }
+  .rep small { display: block; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--bone-soft); }
+  .rep b { display: block; font: italic 400 25px/1.15 var(--display); margin: 6px 0 8px; }
+  .rep em { font-style: normal; color: #ff5a64; font-weight: 600; font-size: 14.5px; }
+  .find { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .big { display: inline-flex; align-items: center; gap: 14px; padding: 12px 26px 12px 12px; border-radius: 999px; font: 600 16.5px/1 var(--text); text-decoration: none;
+         transition: transform .2s, box-shadow .2s; }
+  .big:hover { transform: translateY(-2px); }
+  .big .ico { display: grid; place-items: center; flex: none; height: 40px; min-width: 40px; border-radius: 999px; }
+  .big.imdb { background: var(--red); color: #fff; box-shadow: 0 14px 34px rgba(224, 49, 61, .32); }
+  .big.imdb:hover { box-shadow: 0 18px 40px rgba(224, 49, 61, .48); }
+  .big.imdb .ico { padding: 0 11px; background: #f5c518; color: #000; font: 800 15px/1 var(--text); letter-spacing: -.02em; border-radius: 8px; height: 34px; margin-left: 4px; }
+  .big.ig { background: var(--bone); color: var(--night); box-shadow: 0 14px 34px rgba(0, 0, 0, .4); }
+  .big.ig .ico { background: var(--night); color: var(--bone); }
+  .big.ig svg { width: 20px; height: 20px; }
+  .foot-row { position: relative; z-index: 1; width: 100%; max-width: 1180px; margin: 30px auto 0; padding-top: 18px; border-top: 1px solid rgba(239, 230, 220, .16); font-size: 14px; color: var(--bone-soft); }
+  .colophon { margin: 0; }
+  .built-by { font-size: 12px; letter-spacing: .02em; opacity: .85; }
+  .built-by a { color: inherit; }
+
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+  .lightbox::backdrop { background: rgba(8, 6, 7, .95); }
+  .lightbox img { max-height: 88vh; max-width: 88vw; }
+  .lightbox button { position: fixed; width: 50px; height: 50px; border-radius: 50%; border: 0; background: var(--bone); color: var(--night); font-size: 26px; line-height: 1; cursor: pointer; }
+  .lb-prev { left: 16px; top: 50%; } .lb-next { right: 16px; top: 50%; } .lb-close { top: 16px; right: 16px; }
+
+  @media (max-width: 900px) {
+    .kf-grid { grid-template-columns: 1fr; max-width: 420px; gap: 80px; }
+    .kf-poster { transform: rotate(-2.2deg); } /* poster and its caption scroll together on phones: no parallax lag */
+    .booth-grid { grid-template-columns: 1fr; }
+    .booth-art { max-width: 420px; width: 88%; margin: 0 auto 20px; }
+    .foot { padding-top: 0; }
+    .bk { align-items: flex-end; }
+    .bk-photo { left: 0; bottom: auto; height: 64%; aspect-ratio: auto; }
+    .foot::after { background: linear-gradient(0deg, var(--night) 40%, rgba(8, 6, 7, .7) 52%, rgba(8, 6, 7, 0) 70%), linear-gradient(180deg, var(--night), rgba(8, 6, 7, 0) 12%); }
+    .bk-text { padding-top: calc(var(--screen, 100vh) * .4); }
+    .rep { padding: 14px 18px; } .rep b { font-size: 23px; }
+    .g-press.l { left: 5%; } .g-press.r { right: 5%; }
+  }
+  @media (max-width: 700px) {
+    .h-photo { left: 0; right: 0; top: -4%; bottom: 36%; aspect-ratio: auto; }
+    .h-photo img { object-position: 50% 0; }
+    .h-text { top: auto; bottom: 34px; max-width: none; right: 16px; transform: translate3d(0, calc(var(--hy) * -.18px), 0); }
+    .sub { margin-top: 14px; font-size: min(20px, 5.9vw); }
+    .sub b { display: block; white-space: nowrap; margin-top: 4px; }
+    .acts { margin-top: 20px; gap: 4px 22px; }
+    .hero h1 { font-size: clamp(52px, 15vw, 76px); }
+    .hero h1 i { padding-left: .4em; }
+    .hero .fog-wrap.back { bottom: 20%; }
+    .h-glow { width: 120%; left: -30%; }
+    .plaque { gap: 12px; padding: 18px 16px; margin-top: -40px; }
+    .plaque svg { width: 24px; height: 40px; }
+    .shift { height: 240px; }
+    .strip small { display: none; }
+    .cues { grid-template-columns: 1fr; }
+    .vo { padding: 16px 14px 16px; }
+    .vo-deck { flex-wrap: wrap; gap: 10px 12px; }
+    .vo-wave { flex: 1 1 calc(100% - 66px); height: 44px; }
+    .vo-time { order: 3; width: 100%; text-align: left; padding-left: 64px; min-width: 0; margin-top: -4px; }
+    .ph-grid { grid-template-columns: 1fr 1fr; }
+    .ph-col { display: contents; }
+    .ph-col:last-child figure:last-child { display: none; }
+    .gala { min-height: 0; height: calc(312px + 45vw); }
+    .credits { padding-top: 24px; }
+    .g-award { margin-top: 96px; }
+    .g-press { width: 36vw; top: 262px; bottom: auto; } .g-press.r { top: 246px; bottom: auto; }
+    .g-press.l { left: 6%; } .g-press.r { right: 6%; }
+    .g-press figcaption { display: none; }
+    .reps { grid-template-columns: 1fr; }
+    /* bookings on phones: no photo (the cut-out read badly and the heading sat on her face); the haze stays still */
+    .bk-photo { display: none; }
+    .foot { padding-top: 84px; }
+    .foot .haze { transform: none; }
+    .foot::after { background: linear-gradient(180deg, var(--night), rgba(8, 6, 7, 0) 18%), linear-gradient(0deg, var(--night), rgba(8, 6, 7, 0) 30%); }
+    .bk { align-items: center; }
+    .bk-text { padding-top: 0; }
+    .big { font-size: 15.5px; }
+    .lb-prev, .lb-next { top: auto; bottom: 16px; }
+    .built-by { display: block; }
+    .reel-go { white-space: nowrap; padding: 12px 18px; font-size: 14px; }
+  }
+  @media (pointer: coarse) { .booth .quiet, .acts .quiet { display: inline-block; padding: 11px 0; } .vo-tabs button { padding: 14px 16px; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .h-dark, .flash, .h-glow, .hero h1, .sub, .acts, .fog, .motes i { animation: none !important; }
+    .plaque, .g-award, .g-print { opacity: 1 !important; transition: none !important; }
+    .plaque, .g-award { transform: none !important; }
+    .g-press.l .g-print { transform: rotate(-4deg) !important; } .g-press.r .g-print { transform: rotate(3deg) !important; }
+    .flash, .motes { display: none; }
+    .g-flashes { display: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 10 12"><path d="M0 0h3.5v12H0zM6.5 0H10v12H6.5z" fill="currentColor"/></symbol>
+  <symbol id="laurel" viewBox="0 0 38 62"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M30 60C12 52 6 34 12 4"/><path d="M12 12c-6-1-9-5-9-9 5 0 8 4 9 9z"/><path d="M11 22c-6 0-9-4-10-8 5-1 9 3 10 8z"/><path d="M12 32c-6 1-10-2-11-6 5-1 9 1 11 6z"/><path d="M15 42c-5 2-10 0-12-4 5-2 9 0 12 4z"/><path d="M20 51c-4 3-10 2-12-1 4-3 9-3 12 1z"/><path d="M13 13c4-3 9-3 11 0-4 3-8 3-11 0z"/><path d="M12 24c4-4 9-4 11-1-4 4-8 4-11 1z"/><path d="M14 35c4-3 9-3 11 0-4 3-8 3-11 0z"/><path d="M18 45c4-2 9-1 10 2-4 2-8 2-10-2z"/></g></symbol>
+  <symbol id="swash" viewBox="0 0 120 16"><path d="M2 9c18-8 34 6 58 0s40-8 58 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="60" cy="9" r="2.2" fill="currentColor"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="h-back" aria-hidden="true"><img src="assets/photos/dark-blur.webp" width="480" height="534" alt=""></div>
+  <div class="fog-wrap back" aria-hidden="true"><div class="fog"></div></div>
+  <div class="h-photo">
+    <img src="assets/photos/dark-hero.webp" srcset="assets/photos/dark-hero-800.webp 800w, assets/photos/dark-hero.webp 1110w" sizes="(max-width: 700px) 100vw, 62vw" width="1110" height="1234" alt="Heather Doerksen, close portrait, a dark collar turned up to her lips" fetchpriority="high">
+    <div class="h-dark" aria-hidden="true"></div>
+  </div>
+  <div class="h-glow" aria-hidden="true"></div>
+  <div class="flash" aria-hidden="true"></div>
+  <div class="motes" aria-hidden="true" data-motes="12"></div>
+  <div class="h-text">
+    <h1><span>Heather</span><i>Doerksen</i></h1>
+    <p class="sub">Represented by <b>Trisko Talent &amp; Play Management</b></p>
+    <div class="acts">
+      <a class="btn" href="#reel"><svg><use href="#play"/></svg>Watch the sizzle reel</a>
+      <a class="quiet" href="#bookings">Casting &amp; bookings</a>
+    </div>
+  </div>
+  <div class="fog-wrap front" aria-hidden="true"><div class="fog"></div></div>
+</header>
+
+<main>
+  <section class="award" aria-label="Award nomination">
+    <div class="plaque">
+      <svg aria-hidden="true"><use href="#laurel"/></svg>
+      <div><small>UBCP/ACTRA Awards 2021 · Nominee</small><p>Best Supporting Female, <i>Van Helsing</i></p></div>
+      <svg class="r" aria-hidden="true"><use href="#laurel"/></svg>
+    </div>
+  </section>
+
+  <div class="atmos">
+  <div class="haze a" data-speed="-.08" aria-hidden="true"><img src="assets/haze.webp" srcset="assets/haze-800.webp 800w, assets/haze.webp 1376w" sizes="120vw" width="1376" height="768" alt="" loading="lazy"></div>
+  <div class="haze b" data-speed="-.08" aria-hidden="true"><img src="assets/haze.webp" srcset="assets/haze-800.webp 800w, assets/haze.webp 1376w" sizes="120vw" width="1376" height="768" alt="" loading="lazy"></div>
+  <section class="sec known" id="known">
+    <div class="fog-wrap" aria-hidden="true"><div class="fog"></div></div>
+    <div class="head"><h2>Known <i>for</i></h2><svg class="swash" aria-hidden="true"><use href="#swash"/></svg></div>
+    <ul class="kf-grid">
+      <li class="kf"><figure style="margin:0">
+        <div class="kf-stage">
+          <div class="kf-poster" data-speed="-.05"><img src="assets/photos/poster-sabrina-800.webp" width="800" height="988" alt="Chilling Adventures of Sabrina, Part 3 poster" loading="lazy"></div>
+        </div>
+        <figcaption><b>Gryla</b><span>Chilling Adventures of Sabrina · Netflix</span></figcaption></figure></li>
+      <li class="kf"><figure style="margin:0">
+        <div class="kf-stage">
+          <div class="kf-poster" data-speed="-.05"><img src="assets/photos/poster-vh-800.webp" width="800" height="925" alt="Van Helsing, the final season poster" loading="lazy"></div>
+        </div>
+        <figcaption><b>Michaela</b><span>Van Helsing · Syfy</span><em>Award nominee</em></figcaption></figure></li>
+      <li class="kf"><figure style="margin:0">
+        <div class="kf-stage">
+          <div class="kf-poster" data-speed="-.05"><img src="assets/photos/poster-circle-800.webp" width="800" height="1000" alt="Welcome to the Circle poster" loading="lazy" style="height:111%"></div>
+        </div>
+        <figcaption><b>Lotus Cloud</b><span>Welcome to the Circle · 2020</span></figcaption></figure></li>
+    </ul>
+  </section>
+
+  <section class="sec reel" id="reel">
+    <div class="head"><h2>The <i>reel</i></h2><svg class="swash" aria-hidden="true"><use href="#swash"/></svg></div>
+    <div class="reel-wrap">
+      <div class="reel-frame">
+      <canvas class="amb" width="64" height="48" aria-hidden="true"></canvas>
+      <div class="player" data-reel>
+        <video preload="metadata" playsinline poster="assets/video/f1.5.webp" src="assets/video/sizzle-reel.mp4"></video>
+        <button class="reel-go" aria-label="Play the sizzle reel"><svg><use href="#play"/></svg></button>
+      </div>
+      </div>
+      <p class="reel-cap"><b>Sizzle reel</b><span>Sabrina · Pacific Rim · Charmed · Hallmark</span></p>
+    </div>
+  </section>
+  </div>
+
+  <div class="shift" aria-label="More roles">
+    <div class="fog-wrap" aria-hidden="true"><div class="fog"></div></div>
+    <p class="strip dark" data-strip="-1"><span>Captain Veutin<small>Altered Carbon</small></span><span>Sgt. Brandy Harder<small>Battlestar Galactica</small></span><span>Lt. Kaidanovsky<small>Pacific Rim</small></span><span>Aladria<small>Charmed</small></span><span>Capt. Pat Meyers<small>Stargate: Atlantis</small></span><span>Major Warner<small>Fringe</small></span><span>Orion<small>Knights of Bloodsteel</small></span><span>Kat<small>Blade: The Series</small></span><span>April<small>Resident Alien</small></span></p>
+    <p class="strip light" data-strip="1"><span>Casey<small>All of My Heart</small></span><span>Dolores Robertson<small>Blue Skies</small></span><span>Dr. Stark<small>Alert</small></span><span>Beth<small>Animal Control</small></span><span>Sofie Keller<small>So Help Me Todd</small></span><span>Donna Smith<small>Project Blue Book</small></span><span>Danielle Hanson<small>Fourth Down and Love</small></span><span>Det. Lawrence<small>Girl in the Cellar</small></span><span>Marilyn<small>A Whitewater Romance</small></span></p>
+  </div>
+
+  <section class="sec booth" id="voice">
+    <div class="booth-grid">
+      <div class="booth-art">
+        <svg class="rings" data-speed="-.1" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="49" stroke-width=".3"/><circle cx="50" cy="50" r="44" stroke-width=".35"/><circle cx="50" cy="50" r="39" stroke-width=".45"/><circle cx="50" cy="50" r="46.5" stroke-width=".2" stroke-dasharray="1 2"/></g></svg>
+        <div class="booth-photo" data-gallery data-speed="-.03"><img src="assets/photos/laugh-800.webp" srcset="assets/photos/laugh-800.webp 800w, assets/photos/laugh.webp 1440w" sizes="(max-width: 900px) 80vw, 480px" data-full="assets/photos/laugh.webp" width="800" height="919" alt="Heather Doerksen laughing" loading="lazy"></div>
+        <div class="booth-tag" data-speed=".07"><b>Skylor</b><span>Ninjago · 33 episodes</span></div>
+      </div>
+      <div>
+        <div class="head"><h2>In the <i>booth</i></h2></div>
+        <div class="vo" data-vo>
+          <div class="vo-tabs" aria-label="Voice demos">
+            <button class="on" data-src="assets/audio/animation-demo.m4a" data-dur="236.6" data-name="animation demo" data-peaks=".39,.24,.27,.3,.2,.08,.07,.06,.12,.09,.3,.27,.23,.24,.29,.25,.3,.19,.1,.19,.55,.52,.51,.12,.38,.26,.1,.1,.1,.07,.17,.13,.26,.23,.52,.33,.22,.21,.2,.19,.21,.16,.1,.1,.11,.08,.09,.07,.33,.28,.36,.33,.39,.33,.27,.32,.33,.25,.3,.2,.33,.32,.31,.42,.55,.21,1,.61,.83,.79,.25,.26,.25,.31,.38,.78,.9,.43,.33,.3,.34,.3,.14,.04,.17,.05,.05,.27,.13,.1,.1,.17,.42,.66,0,0">Animation demo<span>3:57</span></button>
+            <button data-src="assets/audio/commercial-demo.m4a" data-dur="115.6" data-name="commercial demo" data-peaks="0,.38,.75,.81,.7,.78,.76,.6,.48,.6,.39,.34,.41,.39,.22,.64,.53,.51,.32,.33,.3,.26,.59,.5,.6,.49,.44,.5,.56,.35,.55,.54,.54,.59,.51,.24,.48,.52,.52,.54,.59,.48,.53,.54,.6,.69,.55,.57,.45,.44,.64,.33,.61,.63,.44,.7,.76,.86,.5,.54,.57,.61,.56,.37,.37,.6,.61,.51,.26,.21,.5,.67,.51,.48,.5,.25,.74,.51,.61,.27,.44,.49,.62,.67,1,.88,.66,.49,.21,.09,.01,.01,0,0,.01,.01">Commercial demo<span>1:56</span></button>
+          </div>
+          <div class="vo-deck">
+            <button class="vo-play" aria-label="Play the animation demo"><svg><use href="#play"/></svg></button>
+            <div class="vo-wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            <span class="vo-time">0:00 / 3:57</span>
+          </div>
+          <audio preload="none"></audio>
+        </div>
+        <ul class="cues">
+          <li><b>Princess Leia</b><span>LEGO Star Wars</span></li>
+          <li><b>Hegan</b><span>Gigantosaurus · 29 episodes</span></li>
+          <li><b>Susanne Martin</b><span>Bibi and Tina · 34 episodes</span></li>
+          <li><b>Kiyomi Takada</b><span>Death Note · English version</span></li>
+          <li><b>Emma Frost</b><span>Wolverine vs. Sabretooth</span></li>
+          <li><b>Kristen</b><span>Molly of Denali</span></li>
+        </ul>
+        <a class="quiet" href="#bookings">Voice bookings: Play Management</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec photos" id="photos">
+    <div class="head"><h2>Photos</h2><svg class="swash" aria-hidden="true"><use href="#swash"/></svg></div>
+    <div class="ph-wrap"><div class="ph-light" data-speed="-.14" aria-hidden="true"></div>
+    <div class="ph-grid" data-gallery>
+      <div class="ph-col" data-drift="40">
+        <figure><img srcset="assets/photos/waves-2-400.webp 400w, assets/photos/waves-2-800.webp 800w, assets/photos/waves-2.webp 1440w" sizes="(max-width: 700px) 46vw, 360px" src="assets/photos/waves-2-800.webp" width="800" height="999" alt="Headshot, black top" loading="lazy"></figure>
+        <figure><img srcset="assets/photos/studio-400.webp 400w, assets/photos/studio-800.webp 800w, assets/photos/studio.webp 937w" sizes="(max-width: 700px) 46vw, 360px" src="assets/photos/studio-800.webp" width="800" height="1000" alt="Full length, mustard top and jeans" loading="lazy"></figure>
+        <figure><img srcset="assets/photos/bw-400.webp 400w, assets/photos/bw.webp 667w" sizes="(max-width: 700px) 46vw, 360px" src="assets/photos/bw.webp" width="667" height="834" alt="Black and white, white shirt" loading="lazy"></figure>
+      </div>
+      <div class="ph-col" data-drift="140">
+        <figure><img srcset="assets/photos/mustard-400.webp 400w, assets/photos/mustard-800.webp 800w, assets/photos/mustard.webp 1440w" sizes="(max-width: 700px) 46vw, 360px" src="assets/photos/mustard-800.webp" width="800" height="1000" alt="Mustard top, teal backdrop" loading="lazy"></figure>
+        <figure><img srcset="assets/photos/leather-400.webp 400w, assets/photos/leather-800.webp 800w, assets/photos/leather.webp 1440w" sizes="(max-width: 700px) 46vw, 360px" src="assets/photos/leather-800.webp" width="800" height="999" alt="Leather jacket, red chair" loading="lazy"></figure>
+        <figure><img srcset="assets/photos/pearl-400.webp 400w, assets/photos/pearl-800.webp 800w, assets/photos/pearl.webp 1440w" sizes="(max-width: 700px) 46vw, 360px" src="assets/photos/pearl-800.webp" width="800" height="1000" alt="Pearls and a vintage wave" loading="lazy"></figure>
+      </div>
+      <div class="ph-col" data-drift="80">
+        <figure><img srcset="assets/photos/dark-400.webp 400w, assets/photos/dark-800.webp 800w, assets/photos/dark.webp 1110w" sizes="(max-width: 700px) 46vw, 360px" src="assets/photos/dark-800.webp" width="800" height="889" alt="Brunette, dark backdrop" loading="lazy"></figure>
+        <figure><img srcset="assets/photos/bw-chair-400.webp 400w, assets/photos/bw-chair-800.webp 800w, assets/photos/bw-chair.webp 937w" sizes="(max-width: 700px) 46vw, 360px" src="assets/photos/bw-chair-800.webp" width="800" height="1000" alt="Black and white, armchair" loading="lazy"></figure>
+        <figure><img srcset="assets/photos/white-400.webp 400w, assets/photos/white.webp 783w" sizes="(max-width: 700px) 46vw, 360px" src="assets/photos/white.webp" width="783" height="818" alt="White shirt and trousers, on a stool" loading="lazy" style="object-position:50% 30%"></figure>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="gala" aria-label="UBCP/ACTRA Awards nomination">
+    <div class="g-bg" data-speed="-.05" aria-hidden="true"><img src="assets/awards-night.webp" srcset="assets/awards-night-800.webp 800w, assets/awards-night.webp 1376w" sizes="100vw" width="1376" height="768" alt="" loading="lazy"></div>
+    <div class="g-award">
+      <small>UBCP/ACTRA Awards 2021</small>
+      <div class="lr"><svg aria-hidden="true"><use href="#laurel"/></svg><b>Nominee</b><svg class="r" aria-hidden="true"><use href="#laurel"/></svg></div>
+      <p>Best Supporting Female · <i>Van Helsing</i></p>
+    </div>
+    <figure class="g-press l" data-speed=".04"><div class="g-print"><img srcset="assets/photos/carpet-red-400.webp 400w, assets/photos/carpet-red-800.webp 800w" sizes="(max-width: 700px) 36vw, 250px" src="assets/photos/carpet-red-800.webp" width="800" height="1000" alt="Heather in a red dress on the UBCP/ACTRA Awards red carpet" loading="lazy"><figcaption>On the red carpet</figcaption></div></figure>
+    <figure class="g-press r" data-speed=".09"><div class="g-print"><img srcset="assets/photos/carpet-black-400.webp 400w, assets/photos/carpet-black-800.webp 800w" sizes="(max-width: 700px) 36vw, 250px" src="assets/photos/carpet-black-800.webp" width="800" height="1000" alt="Heather in a black gown on the UBCP/ACTRA Awards red carpet" loading="lazy"><figcaption>UBCP/ACTRA Awards</figcaption></div></figure>
+    <div class="g-flashes" aria-hidden="true"><i style="left:18%;top:62%"></i><i style="left:84%;top:56%;animation-delay:1.02s"></i><i style="left:10%;top:44%;animation-delay:1.16s"></i><i style="left:90%;top:70%;animation-delay:1.24s"></i><i style="left:28%;top:80%;animation-delay:1.4s"></i><i style="left:74%;top:84%;animation-delay:1.52s"></i></div>
+  </section>
+
+  <section class="sec credits" id="credits">
+    <div class="sheet">
+      <div class="head"><h2>Credits</h2><svg class="swash" aria-hidden="true" style="color:var(--red)"><use href="#swash"/></svg></div>
+      <div class="bill">
+<!--CREDITS--><section class="cg" data-g="tv"><h3>Television <small>34</small></h3><ol><li><b>Blue Skies</b><span>Dolores Robertson</span><time>2026</time></li><li><b>Alert</b><span>Dr. Stark</span><time>2025</time></li><li><b>Animal Control</b><span>Beth</span><time>2024</time></li><li><b>Resident Alien</b><span>April</span><time>2024</time></li><li><b>So Help Me Todd</b><span>Sofie Keller</span><time>2023</time></li><li><b>Gabby Duran &amp; The Unsittables</b><span>D.U.M.B. Leader</span><time>2021</time></li><li><b>Charmed</b><span>Aladria</span><time>2021</time></li><li><b>Van Helsing</b><span>Michaela</span><time>2019–2021</time></li><li><b>Altered Carbon</b><span>Captain Veutin</span><time>2020</time></li><li><b>Chilling Adventures of Sabrina</b><span>Gryla</span><time>2018–2020</time></li><li><b>Project Blue Book</b><span>Donna Smith</span><time>2019</time></li><li><b>Take Two</b><span>Sydney</span><time>2018</time></li><li><b>Colony</b><span>Janet</span><time>2018</time></li><li><b>The Drive</b><span>Miranda</span><time>2017</time></li><li><b>Impastor</b><span>Charlotte Nelson</span><time>2015</time></li><li><b>Once Upon a Time in Wonderland</b><span>Sarah</span><time>2013–2014</time></li><li><b>Package Deal</b><span>Laura</span><time>2013</time></li><li><b>True Justice</b><span>Veronica</span><time>2012</time></li><li><b>Fringe</b><span>Major Warner</span><time>2010–2011</time></li><li><b>Eureka</b><span>Woman #2</span><time>2009</time></li><li><b>Knights of Bloodsteel</b><span>Orion</span><time>2009</time></li><li><b>Reaper</b><span>Tracy</span><time>2009</time></li><li><b>Conspiracy</b><span>J.D. Stone</span><time>2008</time></li><li><b>Battlestar Galactica</b><span>Sgt. Brandy Harder</span><time>2005–2008</time></li><li><b>Stargate: Atlantis</b><span>Capt. Pat Meyers</span><time>2005–2008</time></li><li><b>Smallville</b><span>Receptionist / Martha&#x27;s Aide</span><time>2005–2008</time></li><li><b>The L Word</b><span>Karen</span><time>2005–2008</time></li><li><b>Bionic Woman</b><span>Mother</span><time>2007</time></li><li><b>Fallen</b><span>Susie</span><time>2007</time></li><li><b>Supernatural</b><span>Gloria Sidnick</span><time>2007</time></li><li><b>Three Moons Over Milford</b><span>Bonnie Fitzgerald</span><time>2006</time></li><li><b>Kyle XY</b><span>Mrs. Preston</span><time>2006</time></li><li><b>Blade: The Series</b><span>Kat</span><time>2006</time></li><li><b>So Weird</b><span>Female Muse</span><time>2001</time></li></ol></section>
+<section class="cg" data-g="film"><h3>Film <small>36</small></h3><ol><li><b>Girl in the Cellar</b><span>Det. Lawrence</span><time>2025</time></li><li><b>Balestra</b><span>Dr. Sutro</span><time>2024</time></li><li><b>Debbie Macomber&#x27;s Joyful Mrs. Miracle</b><span>General Counsel</span><time>2024</time></li><li><b>A Whitewater Romance</b><span>Marilyn</span><time>2024</time></li><li><b>I Can&#x27;t Go On</b><span>News Anchor</span><time>2023</time></li><li><b>Fourth Down and Love</b><span>Danielle Hanson</span><time>2023</time></li><li><b>Welcome to the Circle</b><span>Lotus Cloud</span><time>2020</time></li><li><b>Love You To Death</b><span>Dr. Yarrow</span><time>2019</time></li><li><b>All of My Heart: The Wedding</b><span>Casey</span><time>2018</time></li><li><b>All of My Heart: Inn Love</b><span>Casey</span><time>2017</time></li><li><b>All Things Valentine</b><span>Hannah</span><time>2016</time></li><li><b>Hidden</b><span>Jillian</span><time>2015</time></li><li><b>All of My Heart</b><span>Casey</span><time>2015</time></li><li><b>Big Eyes</b><span>Gossipy Woman #1</span><time>2014</time></li><li><b>The BFF Club</b><span>Rachel</span><time>2013</time></li><li><b>Pacific Rim</b><span>Lt. A. Kaidanovsky</span><time>2013</time></li><li><b>Indie Jonesing</b><span>Charlene</span><time>2012</time></li><li><b>Ambrosia</b><span>Sarah</span><time>2012</time></li><li><b>Anything But Christmas</b><span>Charlene</span><time>2012</time></li><li><b>Abducted: The Carlina White Story</b><span>Agent Johnson</span><time>2012</time></li><li><b>In the Name of the King: Two Worlds</b><span>Dunyana</span><time>2011</time></li><li><b>The Cabin in the Woods</b><span>Accountant</span><time>2011</time></li><li><b>Alchemy and Other Imperfections</b><span>The Woman</span><time>2011</time></li><li><b>17th Precinct</b><span>Samantha Shetland</span><time>2011</time></li><li><b>Marmaduke</b><span>Female Executive</span><time>2010</time></li><li><b>The Boy Who Cried Werewolf</b><span>Assistant Coach</span><time>2010</time></li><li><b>The Client List</b><span>Tanya</span><time>2010</time></li><li><b>Latte America</b><span>Officer Folger</span><time>2009</time></li><li><b>The Uninvited</b><span>Mildred</span><time>2009</time></li><li><b>The Farm</b><span>Tootsie Freed</span><time>2009</time></li><li><b>Held Hostage</b><span>Jury Foreman</span><time>2009</time></li><li><b>The Day the Earth Stood Still</b><span>Regina&#x27;s Aide</span><time>2008</time></li><li><b>The Eye</b><span>Sickly Woman</span><time>2008</time></li><li><b>The Lost Treasure of the Grand Canyon</b><span>Hildy Wainwright</span><time>2008</time></li><li><b>Good Luck Chuck</b><span>Woman on Plane</span><time>2007</time></li><li><b>Last Day</b><span>Heather</span><time>2006</time></li></ol></section>
+<section class="cg" data-g="voice"><h3>Voice &amp; games <small>26</small></h3><ol><li><b>Molly of Denali</b><span>Kristen</span><time>2025</time></li><li><b>Ninjago</b><span>Skylor</span><time>2015–2022</time></li><li><b>Gigantosaurus</b><span>Hegan / Rugosodon</span><time>2019–2022</time></li><li><b>Dragalia Lost</b><span>Konohana / Rena</span><time>2018</time></li><li><b>Dinotrux Supercharged</b><span>Xee</span><time>2017–2018</time></li><li><b>The Forest</b><span></span><time>2018</time></li><li><b>Bibi and Tina</b><span>Susanne Martin</span><time>2005–2017</time></li><li><b>LEGO Nexo Knights</b><span>Ruina Stoneheart</span><time>2017</time></li><li><b>Superbook</b><span>Tanner&#x27;s Wife</span><time>2017</time></li><li><b>Dinotrux</b><span>Snowblazer</span><time>2017</time></li><li><b>Lego Elves Webisodes</b><span>Ragana</span><time>2016–2017</time></li><li><b>Lego Elves</b><span>Ragana</span><time>2016</time></li><li><b>Lego Star Wars: Droid Tales</b><span>Princess Leia / Mon Mothma</span><time>2015</time></li><li><b>Wolverine Versus Sabretooth: Reborn</b><span>Psylocke / Emma Frost</span><time>2015</time></li><li><b>Lego Star Wars: The Yoda Chronicles</b><span>Princess Leia / Mon Mothma</span><time>2014</time></li><li><b>Marvel Knights: Eternals</b><span>Zeebee / Mimi</span><time>2014</time></li><li><b>Wolverine vs. Sabretooth</b><span>Emma Frost / Psylocke</span><time>2014</time></li><li><b>Ultimate Wolverine vs. Hulk</b><span>Betty Ross / She-Hulk</span><time>2013</time></li><li><b>Dead Rising 2: Off the Record</b><span>Amber Bailey</span><time>2011</time></li><li><b>Dead Rising 2: Case West</b><span>Survivors</span><time>2010</time></li><li><b>Dead Rising 2</b><span>Amber Bailey</span><time>2010</time></li><li><b>Holly Hobbie &amp; Friends</b><span>Aunt Jessie</span><time>2008–2009</time></li><li><b>Barbie and the Diamond Castle</b><span>Phaedra</span><time>2008</time></li><li><b>Death Note Relight 2 - L&#x27;s Successors</b><span>Kiyomi Takada</span><time>2008</time></li><li><b>Death Note</b><span>Kiyomi Takada</span><time>2007</time></li><li><b>Barbie Diaries</b><span>Stephanie</span><time>2006</time></li></ol></section><!--/CREDITS-->
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sec foot" id="bookings">
+  <div class="haze" data-speed="-.1" aria-hidden="true"><img src="assets/haze.webp" srcset="assets/haze-800.webp 800w, assets/haze.webp 1376w" sizes="112vw" width="1376" height="768" alt="" loading="lazy"></div>
+  <figure class="bk-photo" data-speed="-.05"><img srcset="assets/photos/waves-cut-800.webp 800w, assets/photos/waves-cut.webp 1440w" sizes="(max-width: 900px) 100vw, 62vw" src="assets/photos/waves-cut-800.webp" width="1440" height="1799" alt="Heather Doerksen, headshot, black top" loading="lazy"></figure>
+  <div class="bk">
+    <div class="bk-text">
+      <div class="head"><h2>Casting &amp; <i>bookings</i></h2><svg class="swash" aria-hidden="true"><use href="#swash"/></svg></div>
+      <div class="reps">
+        <a class="rep" href="https://www.instagram.com/triskotalent/" rel="noopener"><small>Film &amp; television</small><b>Trisko Talent Management</b><em>@triskotalent ↗</em></a>
+        <a class="rep" href="https://www.instagram.com/playmgmt/" rel="noopener"><small>Voice</small><b>Play Management</b><em>@playmgmt ↗</em></a>
+      </div>
+      <div class="find">
+        <a class="big imdb" href="https://www.imdb.com/name/nm1976541/" rel="noopener"><span class="ico">IMDb</span>Full credits on IMDb</a>
+        <a class="big ig" href="https://www.instagram.com/heather_doerksen_/" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></span>@heather_doerksen_</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-row">
+    <p class="colophon"><span class="built-by">Website concept by Harrison Keen, <a href="https://harrisonkeen.tech" rel="noopener">harrisonkeen.tech</a> · not Heather Doerksen's official site</span></p>
+  </div>
+</footer>
+
+<script>
+/* Voice demos: one <audio>, two tabs, a real waveform you can click to seek. Any media that starts pauses the rest. */
+(() => {
+  const box = document.querySelector('[data-vo]'); if (!box) return;
+  const a = box.querySelector('audio'), tabs = [...box.querySelectorAll('.vo-tabs button')], wave = box.querySelector('.vo-wave');
+  const play = box.querySelector('.vo-play'), time = box.querySelector('.vo-time');
+  const fmt = t => (t = Math.max(0, Math.floor(t || 0)), Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'));
+  let cur = tabs[0], bars = [], dur = 0;
+  const draw = t => { let peaks = t.dataset.peaks.split(',').map(Number);
+    if (wave.clientWidth && wave.clientWidth < 400) peaks = peaks.filter((_, i) => i % 2 === 0).map((v, i) => Math.max(v, peaks[i * 2 + 1] || 0));
+    wave.innerHTML = peaks.map(v => `<i style="--h:${(.1 + .9 * Math.sqrt(v)).toFixed(3)}"></i>`).join(''); bars = [...wave.children]; };
+  const paint = () => { const p = dur ? a.currentTime / dur : 0, n = Math.round(p * bars.length);
+    bars.forEach((b, i) => b.classList.toggle('p', i < n)); time.textContent = fmt(a.currentTime) + ' / ' + fmt(dur); wave.setAttribute('aria-valuenow', Math.round(p * 100)); };
+  const icon = () => { play.innerHTML = `<svg><use href="#${a.paused ? 'play' : 'pause'}"/></svg>`;
+    play.setAttribute('aria-label', (a.paused ? 'Play the ' : 'Pause the ') + cur.dataset.name); };
+  const pick = (t, go) => { cur = t; tabs.forEach(b => b.classList.toggle('on', b === t)); dur = +t.dataset.dur; draw(t);
+    a.src = t.dataset.src; a.load(); paint(); icon(); if (go) a.play(); };
+  tabs.forEach(t => t.addEventListener('click', () => t === cur ? (a.paused ? a.play() : a.pause()) : pick(t, true)));
+  play.addEventListener('click', () => { if (!a.currentSrc) a.src = cur.dataset.src; a.paused ? a.play() : a.pause(); });
+  const seek = p => { if (!a.currentSrc) a.src = cur.dataset.src; const go = () => { a.currentTime = p * (a.duration || dur); paint(); };
+    a.readyState ? go() : a.addEventListener('loadedmetadata', go, { once: true }); if (a.paused) a.play(); };
+  wave.addEventListener('click', e => { const r = wave.getBoundingClientRect(); seek(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))); });
+  wave.addEventListener('keydown', e => { if (e.key === 'ArrowRight') a.currentTime += 5; if (e.key === 'ArrowLeft') a.currentTime -= 5; paint(); });
+  a.addEventListener('timeupdate', paint); a.addEventListener('play', icon); a.addEventListener('pause', icon); a.addEventListener('ended', icon);
+  a.addEventListener('loadedmetadata', () => { dur = a.duration || dur; paint(); });
+  draw(cur);
+  document.addEventListener('play', e => document.querySelectorAll('audio, video').forEach(m => m !== e.target && m.pause()), true);
+})();
+
+/* The award plaque waits until the visitor starts scrolling, then appears where it hangs.
+   The awards-night section arrives once (nominee, prints, flashes) when it comes into view: nothing is scroll-scrubbed. */
+(() => {
+  const root = document.documentElement;
+  const seen = () => { if (scrollY > 2) { root.classList.add('scrolled'); removeEventListener('scroll', seen); } };
+  addEventListener('scroll', seen, { passive: true }); seen();
+  const gala = document.querySelector('.gala');
+  if (!('IntersectionObserver' in window)) { gala.classList.add('in'); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { gala.classList.add('in'); io.disconnect(); } }), { threshold: .35 });
+  io.observe(gala);
+})();
+
+/* Reel ambient light: the current frame, drawn into a 64x48 canvas (blurred, edges faded inside the canvas), blown up behind the
+   screen. Only a small canvas changes, no CSS blur/mask (Firefox-safe). Idle = the poster's colours over a low crimson glow. */
+(() => {
+  const cv = document.querySelector('.amb'); if (!cv) return;
+  const frame = cv.closest('.reel-frame'), v = frame.querySelector('video'), x = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const paint = src => {
+    x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H);
+    const base = x.createRadialGradient(W / 2, H / 2, 2, W / 2, H / 2, W * .55);
+    base.addColorStop(0, 'rgba(170, 24, 36, .55)'); base.addColorStop(1, 'rgba(170, 24, 36, 0)'); x.fillStyle = base; x.fillRect(0, 0, W, H);
+    if (src) { x.filter = 'blur(3px)'; x.globalAlpha = .9; try { x.drawImage(src, W * .2, H * .28, W * .6, H * .44); } catch (e) {} x.filter = 'none'; x.globalAlpha = 1; }
+    x.globalCompositeOperation = 'destination-in';
+    const m = x.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, W * .5);
+    m.addColorStop(0, '#000'); m.addColorStop(.45, 'rgba(0,0,0,.85)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = m; x.save(); x.translate(W / 2, H / 2); x.scale(1, H / W * .94); x.translate(-W / 2, -H / 2); x.fillRect(0, -H, W, H * 3); x.restore();
+  };
+  const poster = new Image(); poster.onload = () => { if (v.paused) paint(poster); }; poster.src = v.poster; paint(null);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t = 0;
+  const tick = () => { if (v.paused || v.ended) { t = 0; return; } paint(v); t = setTimeout(() => requestAnimationFrame(tick), still ? 1000 : 90); };
+  v.addEventListener('play', () => { frame.classList.add('on'); if (!t) tick(); });
+  v.addEventListener('pause', () => { frame.classList.remove('on'); });
+  v.addEventListener('seeked', () => paint(v));
+})();
+
+/* Depth engine: hero layers follow scroll + pointer; [data-speed] layers drift against the page; role strips slide;
+   photo columns settle into line. Transforms + opacity only (Firefox-safe). Reduced motion: nothing moves, everything sits finished. */
+(() => {
+  const root = document.documentElement, hero = document.querySelector('.hero');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('[data-motes]').forEach(box => { for (let i = 0; i < +box.dataset.motes; i++) { const m = document.createElement('i');
+    m.style.left = (8 + Math.random() * 84) + '%'; m.style.animationDelay = (-Math.random() * 14) + 's'; m.style.animationDuration = (11 + Math.random() * 8) + 's'; box.append(m); } });
+
+  const layers = [...document.querySelectorAll('[data-speed]')].map(el => ({ el, k: +el.dataset.speed, c: 0 }));
+  const strips = [...document.querySelectorAll('[data-strip]')].map(el => ({ el, d: +el.dataset.strip }));
+  const shift = document.querySelector('.shift');
+  const cols = [...document.querySelectorAll('[data-drift]')].map(el => ({ el, d: +el.dataset.drift }));
+  const photos = document.querySelector('.photos');
+  const wideCols = matchMedia('(min-width: 701px)');
+  const measure = () => layers.forEach(l => { l.el.style.setProperty('--py', '0px');
+    const r = l.el.getBoundingClientRect(); l.c = r.top + scrollY + r.height / 2; });
+  const ease = t => (t = Math.max(0, Math.min(1, t)), t * t * (3 - 2 * t));
+
+  let mx = 0, tx = 0, raf = 0;
+  if (matchMedia('(pointer: fine)').matches) hero.addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; kick(); });
+
+  const frame = () => {
+    raf = 0; const vh = innerHeight, y = Math.max(0, Math.min(scrollY, root.scrollHeight - vh));
+    if (y < hero.offsetHeight + 50) root.style.setProperty('--hy', y.toFixed(1));
+    mx += (tx - mx) * .08; root.style.setProperty('--mx', mx.toFixed(3));
+    if (Math.abs(tx - mx) > .002) kick();
+    const mid = y + vh / 2;
+    layers.forEach(l => { const d = l.c - mid; if (Math.abs(d) < vh * 1.4) l.el.style.setProperty('--py', Math.max(-220, Math.min(220, d * l.k)).toFixed(1) + 'px'); });
+    const sr = shift.getBoundingClientRect();
+    if (sr.bottom > -50 && sr.top < vh + 50) { const p = (vh - sr.top) / (vh + sr.height);
+      strips.forEach(s => s.el.style.setProperty('--sx', ((p - .5) * 640 * s.d - 260).toFixed(1) + 'px')); }
+    if (wideCols.matches) { const pr = photos.getBoundingClientRect();
+      if (pr.bottom > 0 && pr.top < vh) { const p = Math.max(0, Math.min(1, (vh - pr.top) / (vh * .9)));
+        cols.forEach(c => c.el.style.setProperty('--dy', ((1 - p) * c.d).toFixed(1) + 'px')); } }
+  };
+  const kick = () => raf || (raf = requestAnimationFrame(frame));
+  measure(); kick();
+  addEventListener('scroll', kick, { passive: true });
+  let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; measure(); } kick(); });
+  addEventListener('load', () => { measure(); kick(); });
+})();
+</script>
+<script src="assets/heather.js" defer></script>
+</body>
+</html>
